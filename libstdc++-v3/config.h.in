@@ -1,5 +1,12 @@
 /* config.h.in.  Generated from configure.ac by autoheader.  */
 
+/* QNX 6.5 libc headers already provide correct C++ prototypes
+   for these functions; suppress libstdc++'s conflicting overloads.  */
+#define __CORRECT_ISO_CPP_MATH_H_PROTO 1
+#define __CORRECT_ISO_CPP_STRING_H_PROTO 1
+#define __CORRECT_ISO_CPP_WCHAR_H_PROTO 1
+
+
 /* Define to 1 if you have the `acosf' function. */
 #undef HAVE_ACOSF
 
