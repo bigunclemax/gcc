@@ -938,6 +938,21 @@ case ${target} in
   gnu_ld=yes
   default_use_cxa_atexit=yes
   ;;
+*-*-qnx*)
+  extra_options="${extra_options} nto.opt"
+  tmake_file="${tmake_file} t-slibgcc t-nto"
+  extra_gcc_objs="nto-cxx.o"
+  case ${target} in
+  *-qnx6.[0-9].*)
+        tm_defines="${tm_defines} DEFAULT_STDLIB_LIBSTDCXX=1"
+        tm_defines="${tm_defines} QNX_ENABLE_RELRO=0"
+        ;;
+  *)
+        tm_defines="${tm_defines} DEFAULT_STDLIB_LIBCXX=1"
+        tm_defines="${tm_defines} QNX_ENABLE_RELRO=1"
+        ;;
+  esac
+  ;;
 *-*-rtems*)
   case ${enable_threads} in
     "" | yes | rtems) thread_file='rtems' ;;
@@ -1309,6 +1324,22 @@ arm*-*-netbsdelf*)
 	armv7*) target_cpu_cname="generic-armv7-a";;
 	esac
 	;;
+arm*-*-nto-qnx*eabi*)
+    tm_file="dbxelf.h tm-dwarf2.h elfos.h nto-stdint.h arm/elf.h arm/aout.h"
+    tm_file="$tm_file nto.h arm/bpabi.h arm/nto-eabi.h arm/arm.h"
+    tmake_file="${tmake_file} arm/t-arm arm/t-nto arm/t-bpabi"
+    extra_options="${extra_options} arm/nto.opt"
+    case ${target} in
+    *-qnx6.[0-5].*)
+        tm_file="$tm_file arm/nto-aligned.h"
+        ;;
+    esac
+    case x${enable_threads} in
+        x | xyes | xpthreads | xposix)
+            thread_file='posix'
+        ;;
+    esac
+    ;;
 arm*-*-linux-* | arm*-*-uclinuxfdpiceabi)
 	tm_file="dbxelf.h elfos.h gnu-user.h linux.h linux-android.h glibc-stdint.h arm/elf.h arm/linux-gas.h arm/linux-elf.h"
 	extra_options="${extra_options} linux-android.opt"
