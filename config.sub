@@ -1395,6 +1395,9 @@ case $os in
 	psos*)
 		os=psos
 		;;
+	qnx6.[0-9].[0-9]*eabi*)
+		# Keep the versioned QNX OS and EABI suffix.
+		;;
 	qnx*)
 		os=qnx
 		;;
