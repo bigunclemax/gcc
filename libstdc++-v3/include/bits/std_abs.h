@@ -66,7 +66,7 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
 // 2294. <cstdlib> should declare abs(double)
 // 2735. std::abs(short), std::abs(signed char) and others should return int
 
-#ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+#if !defined(__CORRECT_ISO_CPP_MATH_H_PROTO) || (defined(__QNXNTO__) && defined(_NO_CPP_INLINES))
   inline _GLIBCXX_CONSTEXPR double
   abs(double __x)
   { return __builtin_fabs(__x); }
