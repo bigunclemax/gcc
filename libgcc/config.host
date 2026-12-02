@@ -317,6 +317,10 @@ case ${host} in
       ;;
   esac
   ;;
+*-*-qnx*)
+  tmake_file="$tmake_file t-libgcc-pic t-eh-dw2-dip"
+  extra_parts="crtbegin.o crtend.o"
+  ;;
 *-*-rtems*)
   tmake_file="$tmake_file t-rtems"
   extra_parts="crtbegin.o crtend.o"
@@ -525,6 +529,12 @@ arm*-*-uclinux*)		# ARM ucLinux
 	unwind_header=config/arm/unwind-arm.h
 	extra_parts="$extra_parts crti.o crtn.o"
 	;;
+arm*-*-qnx*eabi*)
+        tmake_file="${tmake_file} arm/t-arm t-slibgcc arm/t-nto"
+        tmake_file="${tmake_file} arm/t-bpabi"
+        tm_file="$tm_file arm/bpabi-lib.h"
+        unwind_header=config/arm/unwind-arm.h
+        ;;
 arm*-*-phoenix*)
 	tmake_file="t-hardfp t-softfp arm/t-arm arm/t-elf arm/t-softfp arm/t-phoenix"
 	tmake_file="${tmake_file} arm/t-bpabi"
